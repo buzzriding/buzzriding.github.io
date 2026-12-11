@@ -20,6 +20,7 @@ ROOT_PAGES = [
     ("start-here.html", "0.8", "monthly"),
     ("newsletter.html", "0.8", "monthly"),
     ("about.html", "0.6", "monthly"),
+    ("free-tools/search-snippet-checker.html", "0.8", "monthly"),
 ]
 
 

@@ -1,0 +1,44 @@
+name: Ask search engines to recrawl
+
+# Runs after the site maintenance job has pushed and GitHub Pages has had time
+# to deploy, then pings IndexNow (Bing, Yandex, Seznam, Naver) with the pages
+# that changed. Run it by hand with "all" to resubmit every page.
+
+on:
+  workflow_run:
+    workflows: ["Site maintenance"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "changed or all"
+        default: "all"
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 20
+      - name: Wait for GitHub Pages to deploy
+        run: sleep 120
+      - name: Ping IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scope }}" = "all" ]; then
+            python3 tools/indexnow_ping.py --all
+          else
+            BEFORE="${{ github.event.workflow_run.head_sha }}"
+            if git cat-file -e "$BEFORE^" 2>/dev/null; then
+              CHANGED=$(git diff --name-only "$BEFORE^" HEAD)
+              if echo "$CHANGED" | grep -q '^tools/indexnow_ping.py$'; then
+                python3 tools/indexnow_ping.py --all
+              else
+                python3 tools/indexnow_ping.py $CHANGED
+              fi
+            else
+              python3 tools/indexnow_ping.py --all
+            fi
+          fi
