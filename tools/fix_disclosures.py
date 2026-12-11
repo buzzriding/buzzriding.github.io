@@ -7,12 +7,12 @@ had zero outbound links of any kind — so it disclosed commissions it could not
 earn, while seven pages showed a raw [AFFILIATE_LINK_PLACEHOLDER] to readers.
 
 This script makes the disclosure follow reality on every run:
-  - a page with NO external outbound links gets the no-commission wording
-  - a page that HAS external links gets the affiliate wording back
+  - a page with no link marked rel="sponsored" gets the no-commission wording
+  - a page that HAS a rel="sponsored" link gets the affiliate wording back
   - the raw placeholder token is removed wherever it still appears
 
-So the moment real affiliate links are added, the correct disclosure returns by
-itself. Run: python3 tools/fix_disclosures.py [--check]
+So the moment a real affiliate link is added (with rel="sponsored"), the
+correct disclosure returns by itself. Plain citations never trigger it. Run: python3 tools/fix_disclosures.py [--check]
 """
 
 import glob
@@ -45,21 +45,29 @@ POST_VARIANTS = [
     "This post was researched and refined with AI tools. Some links may be affiliate "
     "links — we may earn a commission if you sign up, at no extra cost to you.",
     "This post was researched and refined with AI tools. Some links may be affiliate links.",
+    "This post was researched and refined with AI tools. Some links are affiliate links "
+    "— we may earn a commission at no extra cost to you.",
 ]
 
 PLACEHOLDER = "[AFFILIATE_LINK_PLACEHOLDER]"
 
 
 def has_external_links(doc: str) -> bool:
+    """True only when the page carries a link marked as paid.
+
+    Linking to a vendor's own page or to a source is a citation, not an
+    affiliate placement. Until 2026-12-11 this check treated every outbound
+    link as affiliate, so every post that cited its sources told readers it
+    earned commissions BuzzRiding has never earned. An affiliate or sponsored
+    link must now carry rel="sponsored" (Google's own markup for paid links),
+    and only then does the affiliate wording come back.
+    """
     body = doc[doc.find("</style>"):]
-    for m in re.finditer(r'href="(https?://[^"]+)"', body):
-        host = m.group(1).split("/")[2]
-        if "buzzriding" in host:
-            continue
-        if host.endswith(("googletagmanager.com", "googleapis.com", "gstatic.com",
-                          "beehiiv.com", "twitter.com", "linkedin.com")):
-            continue
-        return True
+    for m in re.finditer(r'<a\b[^>]*>', body):
+        tag = m.group(0)
+        rel = re.search(r'rel="([^"]*)"', tag)
+        if rel and "sponsored" in rel.group(1).split():
+            return True
     return False
 
 
@@ -103,7 +111,7 @@ def main() -> int:
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     targets = sorted(glob.glob(os.path.join(root, "blog", "*.html"))) + [
         os.path.join(root, f)
-        for f in ("index.html", "blog.html", "about.html", "start-here.html", "newsletter.html")
+        for f in ("index.html", "blog.html", "about.html", "start-here.html", "newsletter.html", "post-template.html")
         if os.path.exists(os.path.join(root, f))
     ]
     touched = 0
