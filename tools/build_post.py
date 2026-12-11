@@ -101,8 +101,18 @@ def build(root: str, spec_path: str) -> str:
         f'<p class="related-title-text">{c["title"]}</p>'
         f'<p class="related-read">{c["read"]} →</p></a>'
         for c in spec["related"])
-    doc = swap(doc, r'(<div class="related-grid">).*?(</div>\s*</section>)',
-               f'<div class="related-grid">{cards}</div></section>', "related grid")
+    if '<div class="related-grid">' in doc:
+        doc = swap(doc, r'(<div class="related-grid">).*?(</div>\s*</section>)',
+                   f'<div class="related-grid">{cards}</div></section>', "related grid")
+    else:
+        # Shells rewritten by tools/related_links.py carry its marked block
+        # instead of the old grid. Put a plain related section back in its
+        # place; related_links.py runs after this and restyles it.
+        doc = swap(doc, r"<!-- br-related:start -->.*?<!-- br-related:end -->",
+                   '<div class="container"><section class="related">'
+                   '<h2 class="related-title">Keep reading</h2>'
+                   f'<div class="related-grid">{cards}</div></section></div>',
+                   "related block")
 
     out = os.path.join(root, "blog", spec["slug"] + ".html")
     with open(out, "w", encoding="utf-8") as fh:
