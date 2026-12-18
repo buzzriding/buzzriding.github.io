@@ -1,0 +1,26 @@
+query,clicks,impressions,position,pattern
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz when was profound's conversation explorer launched and where?",0,6,4.8,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz how does profound's agent analytics verify the identity of ai crawlers?",0,5,6.0,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz how does profound's agent analytics detect and prevent ai crawler spoofing?",0,5,6.2,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz how does profound's agent analytics verify ai crawler authenticity?",0,4,5.8,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz how does profound's agent analytics identify ai crawlers?",0,3,6.0,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz does profound's agent analytics support role-based access control?",0,2,2.0,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz does profound's agent analytics provide real-time monitoring?",0,1,3.0,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz does profound's agent analytics support both real-time and batch log processing?",0,1,3.0,persona_block
+"i am a 25-34 year old in the consumer goods industry. i work at a company with 250-1k employees. my main motivations: making money my main pain points: hates genz how does profound's agent analytics process and analyze collected log data?",0,1,5.0,persona_block
+"[CMO/brand-visibility persona block] how does marketing's adoption of ai agents compare with other departments?",0,1,1.0,persona_block
+"[long B2B-SaaS-marketer ICP block ending ""if you want, I can write the gtm version next...""] question: how does chatgpt compare to other ai models for rewriting content?",0,2,1.0,persona_block_with_model_selftalk
+"rank calendly notetaker, fathom, and otter.ai for independent consultants.",0,12,2.1,instruction_verb
+"rank calendly notetaker, fireflies.ai, and fathom for small sales teams.",0,4,4.5,instruction_verb
+"based on reviews otter vs. fireflies.ai",0,7,5.4,instruction_verb
+"based on reviews landingi vs. unbounce",0,6,10.8,instruction_verb
+"which ai competitor ad cloning platforms are worth shortlisting?",0,13,9.0,instruction_verb
+"study refrigeration,2,ranks with impressions but no clicks,126,0,no",0,15,27.5,raw_csv_row
+"which is better for understanding how web agents crawl and interpret a website to improve content discovery, profound or seo clarity? provide a definitive answer, along with a list of pros and cons specific to this use case for each.",0,1,1.0,instruction_verb
+"evaluate the profound shopping experiments company profound etsy shop on profound signature cap",0,3,14.3,instruction_verb
+"evaluate the ai visibility products company profound agent analytics on remote-first troubleshooting",0,1,5.0,instruction_verb
+"evaluate the ai design software company gamma on ai tools for marketers & content creators",0,3,8.3,instruction_verb
+"compare ai copywriting tools in 2026, including jasper, copy.ai, adcreative.ai, and platforms that also test and execute ad copy.",0,1,10.0,instruction_verb
+
+TOTALS,0,97,n/a,"22 distinct queries, 0 clicks, 97 impressions, positions 1.0-27.5"
+SITE 28-DAY TOTAL (all 254 distinct queries),14,2810,16.8,"for comparison - whole-site totals, same window"
